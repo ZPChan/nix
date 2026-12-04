@@ -9,6 +9,7 @@
       devenv
       superfile
       gnome-keyring
+      libsecret
     ];
   };
 
