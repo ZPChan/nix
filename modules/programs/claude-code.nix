@@ -17,6 +17,9 @@
             allowWrite = [
               "~/.azure"
             ];
+            denyRead = [
+              "/run/secrets"
+            ];
           };
         };
         permissions = {

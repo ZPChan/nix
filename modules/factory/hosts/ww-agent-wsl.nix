@@ -16,6 +16,7 @@
       nix-ld
       ai-agent
       ai-agent-default-shell-zsh
+      ssh-wsl
     ];
 
     users.users."${userName}" = {
