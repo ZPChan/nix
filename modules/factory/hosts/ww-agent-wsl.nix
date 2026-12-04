@@ -35,6 +35,7 @@
         cli-tools-advanced
         system-wsl
         ai-agent
+        git-credentials-azure
       ];
 
       programs.git.settings.user = {

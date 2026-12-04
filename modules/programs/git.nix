@@ -9,15 +9,35 @@
       ];
     };
 
-  flake.modules.homeManager.git = {
-    programs.git = {
-      enable = true;
-      settings = {
-        init.defaultBranch = "main";
-        difftool.prompt = true;
-        diff.tool = "nvimdiff";
-        difftool."nvimdiff".cmd = "nvim -d \"$LOCAL\" \"$REMOTE\"";
+  flake.modules.homeManager = {
+    git = 
+    {
+      programs.git = {
+        enable = true;
+        settings = {
+          init.defaultBranch = "main";
+          difftool.prompt = true;
+          diff.tool = "nvimdiff";
+          difftool."nvimdiff".cmd = "nvim -d \"$LOCAL\" \"$REMOTE\"";
+        };
       };
     };
+    git-credentials-azure = 
+      { pkgs, ...}:
+      let
+        azDevopsCredHelper = pkgs.writeShellScript "git-credential-azdevops" ''
+          [ "$1" = get ] || exit 0
+          token=$(${pkgs.azure-cli}/bin/az account get-access-token \
+            --resource 499b84ac-1321-427f-aa17-267ca6975798 \
+            --query accessToken -o tsv) || exit 1
+          echo username=az
+          echo "password=$token"
+        '';
+      in 
+      {
+        programs.git.settings = {
+          credential."https://waltersandwolf.visualstudio.com".helper = "${azDevopsCredHelper}";
+        };
+      };
   };
 }
