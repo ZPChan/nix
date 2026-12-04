@@ -39,5 +39,19 @@
           credential."https://waltersandwolf.visualstudio.com".helper = "${azDevopsCredHelper}";
         };
       };
+    git-credentials-github =
+      { pkgs, ...}:
+      {
+        programs.git.config.credential = {
+          "https://github.com".helper = [
+            ""
+            "!${pkgs.gh}/bin/gh auth git-credential"
+          ];
+          "https://gist.github.com".helper = [
+            ""
+            "!${pkgs.gh}/bin/gh auth git-credential"
+          ];
+        };
+      };
   };
 }
