@@ -21,6 +21,7 @@ in
       imports = with inputs.self.modules.nixos; [
         zach
         zach-default-shell-nushell
+        gh-ww-ai-agent
       ];
 
       home-manager.users.zach = {

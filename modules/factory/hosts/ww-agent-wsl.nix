@@ -37,7 +37,6 @@
         system-wsl
         ai-agent
         git-credentials-azure
-        git-credentials-github
       ];
 
       programs.git.settings.user = {
