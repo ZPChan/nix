@@ -13,6 +13,11 @@
           enabled = true;
           failIfUnavailable = true;
           allowUnsandboxedCommands = false;
+          filesystem = {
+            allowWrite = [
+              "~/.azure"
+            ];
+          };
         };
         permissions = {
           deny = [
