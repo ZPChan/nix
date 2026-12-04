@@ -1,11 +1,7 @@
 {
   flake.modules.nixos.git =
-    { pkgs, ... }:
     {
       programs.git.enable = true;
-      environment.systemPackages = with pkgs; [
-        git
-      ];
     };
 
   flake.modules.homeManager = {

@@ -31,11 +31,6 @@ in
           zach
         ];
       };
-
-      home-manager.users.ai-agent = {
-        imports = with inputs.self.modules.homeManager; [
-        ];
-      };
     }
   ];
 }
