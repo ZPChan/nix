@@ -35,14 +35,14 @@
         '';
       in 
       {
-        programs.git.settings = {
-          credential."https://waltersandwolf.visualstudio.com".helper = "${azDevopsCredHelper}";
+        programs.git.settings.credential = {
+          "https://waltersandwolf.visualstudio.com".helper = "${azDevopsCredHelper}";
         };
       };
     git-credentials-github =
       { pkgs, ...}:
       {
-        programs.git.config.credential = {
+        programs.git.settings.credential = {
           "https://github.com".helper = [
             ""
             "!${pkgs.gh}/bin/gh auth git-credential"
