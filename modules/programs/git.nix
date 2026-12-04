@@ -1,23 +1,13 @@
 {
-  flake.modules.nixos = {
-    git =
-      { pkgs, ... }:
-      {
-        programs.git.enable = true;
-        environment.systemPackages = with pkgs; [
-          git
-          gh
-        ];
-      };
-    gh-ww-ai-agent = 
-      { config, ...}:
-      {
-        sops.secrets."github/ww-ai-agent" = {
-          owner = config.users.users.ai-agent.name;
-          sopsFile = ../secrets/secrets-zach-agent-wsl.yaml;
-        };
-      };
-  };
+  flake.modules.nixos.git =
+    { pkgs, ... }:
+    {
+      programs.git.enable = true;
+      environment.systemPackages = with pkgs; [
+        git
+        gh
+      ];
+    };
 
   flake.modules.homeManager = {
     git = 
@@ -62,11 +52,6 @@
             "!${pkgs.gh}/bin/gh auth git-credential"
           ];
         };
-      };
-    git-cred-github-for-ai =
-      { pkgs, ...}:
-      {
-
       };
   };
 }

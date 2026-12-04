@@ -21,6 +21,9 @@
               "/run/secrets"
             ];
           };
+          excludedCommands = [
+            "github-app-token"
+          ];
         };
         permissions = {
           deny = [
