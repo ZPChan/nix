@@ -8,6 +8,7 @@
       cli-tools-basic
       devenv
       superfile
+      gnome-keyring
     ];
   };
 
