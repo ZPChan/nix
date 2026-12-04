@@ -21,6 +21,7 @@
           difftool."nvimdiff".cmd = "nvim -d \"$LOCAL\" \"$REMOTE\"";
         };
       };
+      programs.gh.enable = true;
     };
     git-cred-azure = 
       { pkgs, ...}:
@@ -37,20 +38,6 @@
       {
         programs.git.settings.credential = {
           "https://waltersandwolf.visualstudio.com".helper = "${azDevopsCredHelper}";
-        };
-      };
-    git-cred-github =
-      { pkgs, ...}:
-      {
-        programs.git.settings.credential = {
-          "https://github.com".helper = [
-            ""
-            "!${pkgs.gh}/bin/gh auth git-credential"
-          ];
-          "https://gist.github.com".helper = [
-            ""
-            "!${pkgs.gh}/bin/gh auth git-credential"
-          ];
         };
       };
   };
