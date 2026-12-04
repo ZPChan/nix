@@ -20,7 +20,7 @@
 
       githubAppToken = pkgs.writeShellApplication {
         name = "github-app-token";
-        runtimeInputs = [ pkgs.open-ssl pkgs.curl pkgs.jq pkgs.coreutils ];
+        runtimeInputs = [ pkgs.openssl pkgs.curl pkgs.jq pkgs.coreutils ];
         text = ''
           key=${keyFile}
           out="$HOME/.cache/github-app/token"
