@@ -21,6 +21,12 @@ in
       imports = with inputs.self.modules.nixos; [
         gh-ww-ai-agent
       ];
+
+      home-manager.users.ai-agent = {
+        imports = with inputs.self.modules.homeManager; [
+          gh-ww-ai-agent
+        ];
+      };
     }
   ];
 }
