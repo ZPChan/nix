@@ -1,14 +1,5 @@
 {
-  flake.modules.nixos.gh-ww-ai-agent = 
-    { config, ...}:
-    {
-      sops.secrets."github/ww-ai-agent" = {
-        owner = config.users.users.ai-agent.name;
-        sopsFile = ../secrets/secrets-zach-agent-wsl.yaml;
-      };
-    };
-
-  flake.modules.homeManager.gh-ww-ai-agent = 
+  flake.modules.nixos.gh-zach-ww-agent = 
     { pkgs, ...}:
     let
       appId = "6064562";
@@ -18,12 +9,16 @@
 
       requestBody = builtins.toJSON { inherit repositories; };
 
-      githubAppToken = pkgs.writeShellApplication {
-        name = "github-app-token";
-        runtimeInputs = [ pkgs.openssl pkgs.curl pkgs.jq pkgs.coreutils ];
+      githubAppTokenRefresh = pkgs.writeShellApplication {
+        name = "github-app-token-refresh";
+        runtimeInputs = with pkgs; [
+          openssl
+          curl
+          jq
+          coreutils
+        ];
         text = ''
           key=${keyFile}
-          out="$HOME/.cache/github-app/token"
 
           b64url() { openssl base64 -A | tr '+/' '-_' | tr -d '='; }
 
@@ -42,18 +37,44 @@
             exit 1
           fi
 
-          umask 077
-          mkdir -p "$(dirname "$out")"
-          tmp=$(mktemp "$out.XXXXXX")
+          dest="home/ai-agent/.cache/github-app"
+          install -d -m 700 -o ai-agent -g users "$dest"
+          tmp=$(mktemp "$dest/.token.XXXXXX")
           jq -r '.token' <<<"$response" >"$tmp"
-          mv "$tmp" "$out"
+          chown ai-agent:users "$tmp"; chmod 600 "$tmp"
+          mv -f "$tmp" "$dest/token"
 
           echo "GitHub token refreshed for: $(jq -r '[.repositories[].name] | join(", ")' <<<"$response")"
           echo "Expires: $(jq -r '.expires_at' <<<"$response")"
         '';
       };
+    in
+    {
+      sops.secrets."github/ww-ai-agent" = {
+        sopsFile = ../secrets/secrets-zach-agent-wsl.yaml;
+      };
 
-      # gh (and git, via `gh auth git-credential`) picks up the cached token.
+      systemd.services.github-app-token-refresh = {
+        after = [ "network-online.target" ];
+        wants = [ "network-online.target" ];
+        serviceConfig = {
+          Type = "oneshot";
+          ExecStart = "${githubAppTokenRefresh}/bin/github-app-token-refresh";
+        };
+      };
+      systemd.timers.github-app-token-refresh = {
+        wantedBy = [ "timers.target" ];
+        timerConfig = {
+          OnBootSec = "15s";
+          OnUnitActiveSec = "45min";
+          Persistent = true;
+        };
+      };
+    };
+
+  flake.modules.homeManager.gh-zach-ww-agent = 
+    { pkgs, ...}:
+    let
       ghWithAppToken = (pkgs.symlinkJoin {
         name = "gh-with-app-token-${pkgs.gh.version}";
         paths = [ pkgs.gh ];
@@ -68,7 +89,6 @@
       }) // { inherit (pkgs.gh) version meta; };
     in
     {
-      home.packages = [ githubAppToken ];
       programs.gh.package = ghWithAppToken;
     };
 }

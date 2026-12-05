@@ -19,12 +19,12 @@ in
       networking.hostName = "${hostName}";
 
       imports = with inputs.self.modules.nixos; [
-        gh-ww-ai-agent
+        gh-zach-ww-agent
       ];
 
       home-manager.users.ai-agent = {
         imports = with inputs.self.modules.homeManager; [
-          gh-ww-ai-agent
+          gh-zach-ww-agent
         ];
       };
     }
