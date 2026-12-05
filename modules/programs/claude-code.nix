@@ -14,11 +14,12 @@
           failIfUnavailable = true;
           allowUnsandboxedCommands = false;
           filesystem = {
-            allowWrite = [
-              "~/.azure"
-            ];
             denyRead = [
               "/run/secrets"
+            ];
+            allowWrite = [
+              "~/.azure"
+              "/mnt/c/Users"
             ];
           };
           excludedCommands = [
