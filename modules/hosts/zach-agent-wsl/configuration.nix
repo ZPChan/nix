@@ -14,23 +14,13 @@ in
   flake.nixosConfigurations = inputs.self.lib.mkNixos "x86_64-linux" "${hostName}";
 
   flake.modules.nixos."${hostName}" = lib.mkMerge [
-    (self.factory.ww-agent-wsl "${userName}" "${fullName}" "${agentGitEmail}")
+    (self.factory.ww-agent-wsl "${fullName}" "${agentGitEmail}")
     {
       networking.hostName = "${hostName}";
 
       imports = with inputs.self.modules.nixos; [
-        zach
-        zach-default-shell-nushell
         gh-ww-ai-agent
       ];
-
-      home-manager.users.zach = {
-        imports = with inputs.self.modules.homeManager; [
-          cli-tools-advanced
-          system-wsl
-          zach
-        ];
-      };
     }
   ];
 }

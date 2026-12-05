@@ -5,8 +5,7 @@
     };
 
   flake.modules.homeManager = {
-    git = 
-    {
+    git = {
       programs.git = {
         enable = true;
         settings = {

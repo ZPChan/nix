@@ -3,7 +3,7 @@
   ...
 }:
 {
-  config.flake.factory.ww-agent-wsl = userName: agentName: agentEmail: {
+  config.flake.factory.ww-agent-wsl = agentName: agentEmail: {
 
     wsl.defaultUser = "ai-agent";
 
@@ -19,16 +19,11 @@
       ssh-wsl
     ];
 
-    users.users."${userName}" = {
-      uid = 1000;
-      isNormalUser = true;
-      home = "/home/${userName}";
+    users.users.ai-agent = {
       extraGroups = [
         "wheel"
       ];
     };
-
-    users.users."ai-agent".uid = 1001;
 
     home-manager.users.ai-agent = {
       imports = with inputs.self.modules.homeManager; [
