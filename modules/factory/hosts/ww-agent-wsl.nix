@@ -19,6 +19,8 @@
       ssh-wsl
     ];
 
+    users.users."ai-agent".uid = 1000;
+
     home-manager.users.ai-agent = {
       imports = with inputs.self.modules.homeManager; [
         claude-code

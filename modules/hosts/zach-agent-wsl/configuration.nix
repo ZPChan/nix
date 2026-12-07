@@ -23,6 +23,8 @@ in
         zach
       ];
 
+      users.users.zach.uid = 1001;
+
       home-manager.users.ai-agent = {
         imports = with inputs.self.modules.homeManager; [
           gh-zach-ww-agent
