@@ -19,7 +19,11 @@
       ssh-wsl
     ];
 
-    users.users."ai-agent".uid = 1000;
+    users.users.ai-agent = {
+      extraGroups = [
+        "wheel"
+      ];
+    };
 
     home-manager.users.ai-agent = {
       imports = with inputs.self.modules.homeManager; [
