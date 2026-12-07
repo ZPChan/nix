@@ -20,6 +20,7 @@ in
 
       imports = with inputs.self.modules.nixos; [
         gh-zach-ww-agent
+        zach
       ];
 
       home-manager.users.ai-agent = {
