@@ -6,60 +6,49 @@ let
   hostName = "desktop";
 in
 {
-  flake.nixosConfigurations = inputs.self.lib.mkNixos "x86_64-linux" "${hostName}";
+  flake = {
+    nixosConfigurations = inputs.self.lib.mkNixos "x86_64-linux" "${hostName}";
 
-  flake.modules.nixos."${hostName}" = {
+    modules.nixos."${hostName}" = {
 
-    networking.hostName = "${hostName}";
+      microvm.autostart = [
+        "agent-microvm"
+      ];
 
-    imports = with inputs.self.modules.nixos; [
-      bootloader
-      brightnessctl
-      can-wake-on-wlan
-      clamav
-      claude-code
-      cli-tools-advanced
-      herdr-core
-      mdns
-      metrics
-      nextcloud
-      remapcaps
-      sops
-      ssh
-      system-desktop
-      twingate
-      zach
-      zach-auto-login
-      zach-default-shell-nushell
-      ai-agent
-      ai-agent-default-shell-zsh
-    ];
-
-    home-manager.users.zach = {
-      imports = with inputs.self.modules.homeManager; [
-        cli-tools-advanced
-        herdr-desktop
-        herdr
-        music-notation
-        remmina
+      imports = with inputs.self.modules.nixos; [
         system-desktop
-        zach
-      ];
-    };
 
-    home-manager.users.ai-agent = {
-      imports = with inputs.self.modules.homeManager; [
-        claude-code
+        bootloader
+        brightnessctl
+        can-wake-on-wlan
+        clamav
         cli-tools-advanced
-        system-minimal
-        ai-agent
+        mdns
+        metrics
+        nextcloud
+        remapcaps
+        sops
+        ssh
+        twingate
+
+        zach
+        zach-auto-login
+        zach-default-shell-nushell
+
+        (inputs.self.factory.microvm-host "wlp9s0")
+        agent-microvm-deployment
       ];
 
-      programs.git.settings.user = {
-        name = "Zach Putman (AI Agent)";
-        email = "23585500+ZPChan@users.noreply.github.com";
+      home-manager.users.zach = {
+        imports = with inputs.self.modules.homeManager; [
+          cli-tools-advanced
+          herdr-desktop
+          music-notation
+          remmina
+          system-desktop
+          zach
+        ];
       };
     };
-
   };
 }

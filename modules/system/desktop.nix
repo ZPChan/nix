@@ -2,6 +2,7 @@
 {
   flake.modules.nixos.system-desktop = {
     imports = with inputs.self.modules.nixos; [
+      allowUnfree
       bluetooth
       displaymanager
       ghostty
@@ -20,6 +21,7 @@
   };
   flake.modules.homeManager.system-desktop = {
     imports = with inputs.self.modules.homeManager; [
+      allowUnfree
       ghostty
       hyprland-caelestia
       system-simple

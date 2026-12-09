@@ -3,7 +3,7 @@
   ...
 }:
 {
-  config.flake.factory.ww-agent-wsl = agentName: agentEmail: {
+  flake.factory.ww-agent-wsl = agentName: agentEmail: {
 
     wsl.defaultUser = "ai-agent";
 

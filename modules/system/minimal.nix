@@ -1,6 +1,12 @@
+{ inputs, ... }:
 {
   flake.modules.nixos.system-minimal = {
-    nixpkgs.config.allowUnfree = true;
+
+    imports = with inputs.self.modules.nixos; [
+      locale
+      sops-nix
+    ];
+
     system.stateVersion = "26.05";
 
     nix.settings = {
@@ -17,7 +23,6 @@
   };
 
   flake.modules.homeManager.system-minimal = {
-    nixpkgs.config.allowUnfree = true;
     home.stateVersion = "26.05";
   };
 }

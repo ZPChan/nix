@@ -2,6 +2,7 @@
 {
   flake.modules.nixos.system-kids = {
     imports = with inputs.self.modules.nixos; [
+      allowUnfree
       autogc
       autoUpgrade
       cinnamon
@@ -9,7 +10,6 @@
       firefox
       ghostty
       gimp
-      home-manager
       libreoffice
       locale
       networkmanager
@@ -21,6 +21,7 @@
   };
   flake.modules.homeManager.system-kids = {
     imports = with inputs.self.modules.homeManager; [
+      allowUnfree
       system-minimal
       vinegar
     ];

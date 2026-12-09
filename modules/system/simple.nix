@@ -5,13 +5,13 @@
       autoUpgrade
       autogc
       catppuccin
-      system-bare
+      system-minimal
     ];
   };
   flake.modules.homeManager.system-simple = {
     imports = with inputs.self.modules.homeManager; [
       catppuccin
-      system-bare
+      system-minimal
     ];
   };
 }

@@ -1,11 +1,9 @@
 {
-  self,
-  inputs,
   lib,
   ...
 }:
 {
-  config.flake.factory.user = username: isAdmin: {
+  flake.factory.user = username: isAdmin: {
 
     nixos = {
       "${username}" = {
