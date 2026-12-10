@@ -29,7 +29,6 @@ in
         remapcaps
         sops
         ssh
-        twingate
 
         zach
         zach-auto-login

@@ -1,4 +1,4 @@
-{ inputs, lib, ...}:
+{ inputs, lib, ... }:
 {
   flake-file.inputs = {
     microvm = {
@@ -7,10 +7,10 @@
     };
   };
 
-  flake.factory.microvm = name: index:
+  flake.factory.microvm =
+    name: index:
     let
-      hexIndex = lib.toHexString index;
-      mac = "00:00:00:00:00:0${hexIndex}";
+      mac = "00:00:00:00:00:0${lib.toHexString index}";
     in
     {
       imports = [
@@ -43,7 +43,7 @@
         hypervisor = "cloud-hypervisor";
         interfaces = [
           {
-            id = "vm${toString index}";
+            id = "vm-${toString index}";
             type = "tap";
             inherit mac;
           }
@@ -55,81 +55,47 @@
         };
       };
 
+      networking.useDHCP = false;
+
       systemd.network = {
         enable = true;
-        networks."10-eth" = {
+        networks."11-microvm" = {
           matchConfig.MACAddress = mac;
-          address = [
-            "10.0.0.${toString index}/32"
-            "fec0::${lib.toHexString index}/128"
-          ];
-          routes = [
-            {
-              Destination = "10.0.0.0/32";
-              GatewayOnLink = true;
-            }
-            {
-              Destination = "0.0.0.0/0";
-              Gateway = "10.0.0.0";
-              GatewayOnLink = true;
-            }
-            {
-              Destination = "::/0";
-              Gateway = "fec0::";
-              GatewayOnLink = true;
-            }
-          ];
-          networkConfig = {
-            DNS = [
-              "9.9.9.9"
-              "149.112.112.112"
-              "2620:fe::fe"
-              "2620:fe::9"
-            ];
-          };
+          address = [ "10.0.0.${toString (index + 100)}/24" ];
+          gateway = [ "10.0.0.1" ];
+          dns = [ "9.9.9.9" ];
         };
       };
     };
 
-  flake.factory.microvm-host = upstreamInterface:
-    let
-      maxVMs = 15;
-    in
-    {
-      imports = [
-        inputs.microvm.nixosModules.host
-      ];
+  flake.factory.microvm-host = upstreamInterface: {
+    imports = [
+      inputs.microvm.nixosModules.host
+    ];
 
-      networking.nat = {
-        enable = true;
-        internalIPs = [ "10.0.0.0/24" ];
-        externalInterface = upstreamInterface;
+    networking.nat = {
+      enable = true;
+      internalInterfaces = [ "microvm" ];
+      externalInterface = upstreamInterface;
+    };
+
+    systemd.network = {
+      enable = true;
+      wait-online.enable = false;
+      netdevs."10-microvm".netdevConfig = {
+        Kind = "bridge";
+        Name = "microvm";
       };
-      systemd.network = {
-        enable = true;
-        wait-online.enable = false;
-        networks = builtins.listToAttrs (
-          map (index: {
-            name = "30-vm${toString index}";
-            value = {
-              matchConfig.Name = "vm${toString index}";
-              address = [
-                "10.0.0.0/32"
-                "fec0::/128"
-              ];
-              routes = [
-                { Destination = "10.0.0.${toString index}/32"; }
-                { Destination = "fec0::${lib.toHexString index}/128"; }
-              ];
-              networkConfig = {
-                IPv4Forwarding = true;
-                IPv6Forwarding = true;
-              };
-            };
-          }) (lib.genList (i: i + 1) maxVMs)
-        );
+      networks = {
+        "10-microvm" = {
+          matchConfig.Name = "microvm";
+          address = [ "10.0.0.1/24" ];
+        };
+        "11-microvm" = {
+          matchConfig.Name = "vm-*";
+          networkConfig.Bridge = "microvm";
+        };
       };
     };
+  };
 }
-
-

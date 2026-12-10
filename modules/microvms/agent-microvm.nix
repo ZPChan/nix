@@ -14,9 +14,8 @@ in
       "${hostName}-deployment" = {
         microvm.vms.${hostName} = {
           flake = self;
-          updateFlake = "github:ZPChan/nix";
         };
-        sops.secrets."microvm/agent-microvm/ssh-host-keys/ssh_host_ed25519_key" = {};
+        sops.secrets."microvm/agent-microvm/ssh-host-keys/ssh_host_ed25519_key" = { };
       };
 
       "${hostName}" = {
@@ -53,4 +52,3 @@ in
     };
   };
 }
-
