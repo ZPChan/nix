@@ -16,11 +16,12 @@ in
           flake = self;
           updateFlake = "github:ZPChan/nix";
         };
+        sops.secrets."microvm/agent-microvm/ssh-host-keys/ssh_host_ed25519_key" = {};
       };
 
       "${hostName}" = {
         imports = with inputs.self.modules.nixos; [
-          (inputs.self.factory.microvm 1)
+          (inputs.self.factory.microvm "${hostName}" 1)
           claude-code
           cli-tools-ai-agent
           herdr-core

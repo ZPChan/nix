@@ -7,7 +7,7 @@
     };
   };
 
-  flake.factory.microvm = index:
+  flake.factory.microvm = name: index:
     let
       hexIndex = lib.toHexString index;
       mac = "00:00:00:00:00:0${hexIndex}";
@@ -17,6 +17,13 @@
         inputs.microvm.nixosModules.microvm
       ];
 
+      services.openssh.hostKeys = [
+        {
+          path = "/etc/ssh/host-keys/ssh_host_ed25519_key";
+          type = "ed25519";
+        }
+      ];
+
       microvm = {
         writableStoreOverlay = "/nix/.rw-store";
         shares = [
@@ -24,6 +31,12 @@
             source = "/nix/store";
             mountPoint = "/nix/.ro-store";
             tag = "ro-store";
+            proto = "virtiofs";
+          }
+          {
+            source = "/run/secrets/microvm/${name}/ssh-host-keys";
+            mountPoint = "/etc/ssh/host-keys";
+            tag = "ssh-keys";
             proto = "virtiofs";
           }
         ];
@@ -36,6 +49,10 @@
           }
         ];
         socket = "control.socket";
+        vsock = {
+          cid = index + 2;
+          ssh.enable = true;
+        };
       };
 
       systemd.network = {
