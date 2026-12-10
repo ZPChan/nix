@@ -10,6 +10,8 @@ in
     nixosConfigurations = inputs.self.lib.mkNixos "x86_64-linux" "${hostName}";
     modules.nixos."${hostName}" = {
       imports = with inputs.self.modules.nixos; [
+        system-desktop
+
         bootloader
         brightnessctl
         cli-tools-advanced
@@ -18,9 +20,9 @@ in
         remapcaps
         sops
         ssh
-        system-desktop
         twingate
         wake-on-lan
+
         zach
         zach-auto-login
         zach-default-shell-nushell
