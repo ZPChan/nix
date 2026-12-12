@@ -34,7 +34,7 @@ in
         zach-auto-login
         zach-default-shell-nushell
 
-        (inputs.self.factory.microvm-host "wlp9s0")
+        (inputs.self.factory.microvm-host "wlp8s0")
         agent-microvm-deployment
       ];
 
