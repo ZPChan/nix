@@ -8,7 +8,7 @@
     wsl.defaultUser = "ai-agent";
 
     imports = with inputs.self.modules.nixos; [
-      autoUpgrade-allowReboot
+      autoUpgrade
       claude-code
       cli-tools-advanced
       system-wsl
