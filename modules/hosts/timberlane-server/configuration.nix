@@ -17,7 +17,7 @@ in
         mdns
         podman
         ssh
-        system-bare
+        system-minimal
         telegram-notify-start
         twingate-quaint-starling
         twingate-hallowed-marten
