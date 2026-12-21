@@ -2,12 +2,12 @@
   flake.modules.nixos.adguardhome = {
     services.adguardhome = {
       enable = true;
-      host = "192.168.10.136";
+      host = "192.168.1.85";
       port = 3000;
       settings = {
         dns = {
           bind_hosts = [
-            "192.168.10.136"
+            "192.168.1.85"
           ];
           port = 53;
         };
