@@ -38,10 +38,10 @@
           fi
 
           dest="home/ai-agent-wsl/.cache/github-app"
-          install -d -m 700 -o ai-agent -g users "$dest"
+          install -d -m 700 -o ai-agent-wsl -g users "$dest"
           tmp=$(mktemp "$dest/.token.XXXXXX")
           jq -r '.token' <<<"$response" >"$tmp"
-          chown ai-agent:users "$tmp"; chmod 600 "$tmp"
+          chown ai-agent-wsl:users "$tmp"; chmod 600 "$tmp"
           mv -f "$tmp" "$dest/token"
 
           echo "GitHub token refreshed for: $(jq -r '[.repositories[].name] | join(", ")' <<<"$response")"
