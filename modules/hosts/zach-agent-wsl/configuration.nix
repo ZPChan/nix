@@ -20,7 +20,7 @@ in
           gh-zach-ww-agent
         ];
 
-        home-manager.users.ai-agent = {
+        home-manager.users.ai-agent-wsl = {
           imports = with inputs.self.modules.homeManager; [
             gh-zach-ww-agent
           ];

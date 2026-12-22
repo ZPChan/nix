@@ -1,6 +1,6 @@
 {
-  flake.modules.nixos.gh-zach-ww-agent = 
-    { pkgs, ...}:
+  flake.modules.nixos.gh-zach-ww-agent =
+    { pkgs, ... }:
     let
       appId = "6064562";
       installationId = "189159260";
@@ -37,7 +37,7 @@
             exit 1
           fi
 
-          dest="home/ai-agent/.cache/github-app"
+          dest="home/ai-agent-wsl/.cache/github-app"
           install -d -m 700 -o ai-agent -g users "$dest"
           tmp=$(mktemp "$dest/.token.XXXXXX")
           jq -r '.token' <<<"$response" >"$tmp"
@@ -72,24 +72,27 @@
       };
     };
 
-  flake.modules.homeManager.gh-zach-ww-agent = 
-    { pkgs, ...}:
+  flake.modules.homeManager.gh-zach-ww-agent =
+    { pkgs, ... }:
     let
-      ghWithAppToken = (pkgs.symlinkJoin {
-        name = "gh-with-app-token-${pkgs.gh.version}";
-        paths = [ pkgs.gh ];
-        nativeBuildInputs = [ pkgs.makeWrapper ];
-        postBuild = ''
-          wrapProgram $out/bin/gh --run '
-            f="$HOME/.cache/github-app/token"
-            if [ -s "$f" ] && [ -n "$(find "$f" -mmin -55 2>/dev/null)" ]; then
-              GH_TOKEN="$(cat "$f")"; export GH_TOKEN
-            fi'
-        '';
-      }) // { inherit (pkgs.gh) version meta; };
+      ghWithAppToken =
+        (pkgs.symlinkJoin {
+          name = "gh-with-app-token-${pkgs.gh.version}";
+          paths = [ pkgs.gh ];
+          nativeBuildInputs = [ pkgs.makeWrapper ];
+          postBuild = ''
+            wrapProgram $out/bin/gh --run '
+              f="$HOME/.cache/github-app/token"
+              if [ -s "$f" ] && [ -n "$(find "$f" -mmin -55 2>/dev/null)" ]; then
+                GH_TOKEN="$(cat "$f")"; export GH_TOKEN
+              fi'
+          '';
+        })
+        // {
+          inherit (pkgs.gh) version meta;
+        };
     in
     {
       programs.gh.package = ghWithAppToken;
     };
 }
-
