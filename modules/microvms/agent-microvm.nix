@@ -15,7 +15,9 @@ in
         microvm.vms.${hostName} = {
           flake = self;
         };
-        sops.secrets."microvm/agent-microvm/ssh-host-keys/ssh_host_ed25519_key" = { };
+        sops.secrets = {
+          "microvm/agent-microvm/ssh-host-keys/ssh_host_ed25519_key" = { };
+        };
       };
 
       "${hostName}" = {
@@ -26,10 +28,12 @@ in
           herdr-core
           ssh
           ai-agent
+          zach
           system-minimal
         ];
 
         users.users."ai-agent" = {
+          initialPassword = "password";
           openssh.authorizedKeys.keys = [
             "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEuPWN2PbnJpg2EpELI3sgjhbDZkquXSpOL2YsNQK6jx "
           ];
@@ -47,6 +51,13 @@ in
             name = "Zach Putman (AI Agent)";
             email = "23585500+ZPChan@users.noreply.github.com";
           };
+        };
+
+        home-manager.users.zach = {
+          imports = with inputs.self.modules.homeManager; [
+            system-minimal
+            zach
+          ];
         };
       };
     };

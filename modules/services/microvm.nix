@@ -39,6 +39,12 @@
             tag = "ssh-keys";
             proto = "virtiofs";
           }
+          {
+            source = "/run/secrets/microvm/${name}";
+            mountPoint = "/run/secrets";
+            tag = "secrets";
+            proto = "virtiofs";
+          }
         ];
         hypervisor = "cloud-hypervisor";
         interfaces = [

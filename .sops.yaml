@@ -15,3 +15,8 @@ creation_rules:
       - age:
         - *admin_zach
         - *host_zach_agent_wsl
+  - path_regex: secrets/secrets-ai-agent-wsl.yaml$
+    key_groups:
+      - age:
+        - *admin_zach
+        - *host_zach_agent_wsl
