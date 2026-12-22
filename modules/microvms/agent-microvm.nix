@@ -32,13 +32,6 @@ in
           system-minimal
         ];
 
-        users.users."ai-agent" = {
-          initialPassword = "password";
-          openssh.authorizedKeys.keys = [
-            "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEuPWN2PbnJpg2EpELI3sgjhbDZkquXSpOL2YsNQK6jx "
-          ];
-        };
-
         home-manager.users.ai-agent = {
           imports = with inputs.self.modules.homeManager; [
             allowUnfree

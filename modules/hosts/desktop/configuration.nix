@@ -38,6 +38,11 @@ in
         agent-microvm-deployment
       ];
 
+      sops.secrets."ssh-keys/ai-agent" = {
+        owner = "zach";
+        path = "/home/zach/.ssh/ai-agent";
+      };
+
       home-manager.users.zach = {
         imports = with inputs.self.modules.homeManager; [
           cli-tools-advanced
@@ -47,6 +52,18 @@ in
           system-desktop
           zach
         ];
+
+        programs.ssh = {
+          enable = true;
+          enableDefaultConfig = false;
+          settings = {
+            "agent-microvm" = {
+              HostName = "10.0.0.101";
+              User = "ai-agent";
+              IdentityFile = "~/.ssh/ai-agent";
+            };
+          };
+        };
       };
     };
   };
