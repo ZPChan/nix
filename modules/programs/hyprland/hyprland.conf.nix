@@ -1,20 +1,27 @@
 {
-  flake.modules.homeManager.hyprland = {
-    wayland.windowManager.hyprland.settings = {
+  flake.modules.homeManager.hyprland =
+    { lib, ... }:
+    {
+      wayland.windowManager.hyprland.settings = {
+        startupcommands = {
+          _var = [
+            "waybar & swaync & hyprpaper & hypridle"
+          ];
+        };
 
-      menu = {
-        _var = "wofi --show drun";
-      };
-      startupcommands = {
-        _var = [
-          "waybar & swaync & hyprpaper & hypridle"
+        layer_rule = {
+          match.class = "wofi";
+          no_anim = true;
+        };
+
+        bind = [
+          {
+            _args = [
+              (lib.generators.mkLuaInline "mainMod .. ' + N'")
+              (lib.generators.mkLuaInline "hl.dsp.exec_cmd('wofi --show drun')")
+            ];
+          }
         ];
       };
-
-      layer_rule = {
-        match.class = "wofi";
-        no_anim = true;
-      };
     };
-  };
 }

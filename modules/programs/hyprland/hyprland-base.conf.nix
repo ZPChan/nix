@@ -330,12 +330,6 @@
           }
           {
             _args = [
-              (lib.generators.mkLuaInline "mainMod .. ' + N'")
-              (lib.generators.mkLuaInline "hl.dsp.exec_cmd(menu)")
-            ];
-          }
-          {
-            _args = [
               (lib.generators.mkLuaInline "mainMod .. ' + SHIFT + R'")
               (lib.generators.mkLuaInline "hl.dsp.exec_cmd('hyprctl reload')")
             ];

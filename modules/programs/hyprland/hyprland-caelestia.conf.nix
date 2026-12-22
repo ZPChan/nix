@@ -8,12 +8,9 @@
     {
       wayland.windowManager.hyprland.settings = {
 
-        menu = {
-          _var = "caelestia shell drawers toggle launcher";
-        };
         startupcommands = {
           _var = [
-            "caelestia shell -d && caelestia shell lock lock"
+            "caelestia shell -d && caelestia shell ipc lock lock"
           ];
         };
 
@@ -21,41 +18,47 @@
           {
             _args = [
               (lib.generators.mkLuaInline "mainMod .. ' + SHIFT + Escape'")
-              (lib.generators.mkLuaInline "hl.dsp.exec_cmd('caelestia shell lock lock')")
+              (lib.generators.mkLuaInline "hl.dsp.global('caelestia:lock')")
+            ];
+          }
+          {
+            _args = [
+              (lib.generators.mkLuaInline "mainMod .. ' + N'")
+              (lib.generators.mkLuaInline "hl.dsp.global('caelestia:launcher')")
             ];
           }
           {
             _args = [
               (lib.generators.mkLuaInline "mainMod .. ' + P'")
-              (lib.generators.mkLuaInline "hl.dsp.exec_cmd('caelestia shell mpris playPause')")
+              (lib.generators.mkLuaInline "hl.dsp.global('caelestia:mediaToggle')")
               (lib.generators.mkLuaInline "{locked=true}")
             ];
           }
           {
             _args = [
               "XF86AudioPlay"
-              (lib.generators.mkLuaInline "hl.dsp.exec_cmd('caelestia shell mpris playPause')")
+              (lib.generators.mkLuaInline "hl.dsp.global('caelestia:mediaToggle')")
               (lib.generators.mkLuaInline "{locked=true}")
             ];
           }
           {
             _args = [
               "XF86AudioPause"
-              (lib.generators.mkLuaInline "hl.dsp.exec_cmd('caelestia shell mpris playPause')")
+              (lib.generators.mkLuaInline "hl.dsp.global('caelestia:mediaToggle')")
               (lib.generators.mkLuaInline "{locked=true}")
             ];
           }
           {
             _args = [
               "XF86AudioNext"
-              (lib.generators.mkLuaInline "hl.dsp.exec_cmd('caelestia shell mpris next')")
+              (lib.generators.mkLuaInline "hl.dsp.global('caelestia:mediaNext')")
               (lib.generators.mkLuaInline "{locked=true}")
             ];
           }
           {
             _args = [
               "XF86AudioPrev"
-              (lib.generators.mkLuaInline "hl.dsp.exec_cmd('caelestia shell mpris previous')")
+              (lib.generators.mkLuaInline "hl.dsp.global('caelestia:mediaPrev')")
               (lib.generators.mkLuaInline "{locked=true}")
             ];
           }
