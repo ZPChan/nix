@@ -22,6 +22,7 @@ in
         ];
 
         users.users.ai-agent-wsl = {
+          linger = true;
           openssh.authorizedKeys.keys = [
             "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIYqFpUMwk7JlIMmggnDvK2H6i6WeWP2j5XLuBEYVq3e"
           ];
