@@ -18,6 +18,7 @@ in
       {
         imports = with inputs.self.modules.nixos; [
           gh-zach-ww-agent
+          herdr-core
         ];
 
         users.users.ai-agent-wsl = {
