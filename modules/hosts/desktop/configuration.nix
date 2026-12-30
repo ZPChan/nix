@@ -72,6 +72,7 @@ in
               HostName = "192.168.10.81";
               User = "ai-agent-wsl";
               IdentityFile = "~/.ssh/ai-agent-wsl";
+              Port = 2222;
             };
           };
         };
