@@ -21,7 +21,7 @@
         openFirewall = true;
         settings = {
           PermitRootLogin = "no";
-          PasswordAuthentication = true;
+          PasswordAuthentication = false;
           MaxAuthTries = 10;
           PerSourcePenalties = "crash:3600s authfail:3600s max:86400s";
         };

@@ -38,9 +38,15 @@ in
         agent-microvm-deployment
       ];
 
-      sops.secrets."ssh-keys/ai-agent" = {
-        owner = "zach";
-        path = "/home/zach/.ssh/ai-agent";
+      sops.secrets = {
+        "ssh-keys/ai-agent" = {
+          owner = "zach";
+          path = "/home/zach/.ssh/ai-agent";
+        };
+        "ssh-keys/ai-agent-wsl" = {
+          owner = "zach";
+          path = "/home/zach/.ssh/ai-agent-wsl";
+        };
       };
 
       home-manager.users.zach = {
@@ -61,6 +67,11 @@ in
               HostName = "10.0.0.101";
               User = "ai-agent";
               IdentityFile = "~/.ssh/ai-agent";
+            };
+            "ww-agent-wsl" = {
+              HostName = "192.168.10.81";
+              User = "ai-agent-wsl";
+              IdentityFile = "~/.ssh/ai-agent-wsl";
             };
           };
         };

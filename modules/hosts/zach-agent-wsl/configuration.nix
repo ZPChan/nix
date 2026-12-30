@@ -20,6 +20,12 @@ in
           gh-zach-ww-agent
         ];
 
+        users.users.ai-agent-wsl = {
+          openssh.authorizedKeys.keys = [
+            "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIYqFpUMwk7JlIMmggnDvK2H6i6WeWP2j5XLuBEYVq3e"
+          ];
+        };
+
         home-manager.users.ai-agent-wsl = {
           imports = with inputs.self.modules.homeManager; [
             gh-zach-ww-agent
