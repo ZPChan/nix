@@ -30,6 +30,8 @@
           deny = [
             "Read(./.env)"
             "Read(./secrets/**)"
+            "Read(//mnt/c/**)"
+            "Edit(//mnt/c/**)"
           ];
           disableBypassPermissionsMode = "disable";
         };
