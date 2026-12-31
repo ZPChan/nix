@@ -12,7 +12,30 @@ let
 in
 {
   flake = {
+    factory."ssh-connect-${hostName}" = owner: user: {
+      module = {
+        sops.secrets = {
+          "ssh-keys/${user}" = {
+            inherit owner;
+            path = "/home/${owner}/.ssh/${user}";
+          };
+        };
+        home-manager.users."${owner}".programs.ssh = {
+          enable = true;
+          enableDefaultConfig = false;
+          settings = {
+            "${hostName}" = {
+              HostName = "192.168.10.81";
+              User = user;
+              IdentityFile = "~/.ssh/${user}";
+            };
+          };
+        };
+      };
+    };
+
     nixosConfigurations = inputs.self.lib.mkNixos "x86_64-linux" "${hostName}";
+
     modules.nixos."${hostName}" = lib.mkMerge [
       (self.factory.ww-agent-wsl "${fullName}" "${agentGitEmail}")
       {

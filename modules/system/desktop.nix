@@ -6,6 +6,7 @@
       bluetooth
       displaymanager
       ghostty
+      gnome-keyring
       hyprland-caelestia
       libreoffice
       networkmanager
