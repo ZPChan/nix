@@ -16,6 +16,7 @@
           filesystem = {
             denyRead = [
               "/run/secrets"
+              "/mnt/c"
             ];
             allowWrite = [
               "~/.azure"
