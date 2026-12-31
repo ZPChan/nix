@@ -18,7 +18,7 @@ in
       system-wsl
       azure-cli
       nix-ld
-      "${username}"
+      ai-agent-wsl
       t3code-server.module
       ssh-wsl
     ];
@@ -34,7 +34,7 @@ in
         claude-code
         cli-tools-advanced
         system-wsl
-        "${username}"
+        ai-agent-wsl
         git-cred-azure
       ];
 
