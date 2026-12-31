@@ -18,23 +18,23 @@ in
       system-wsl
       azure-cli
       nix-ld
-      ai-agent-wsl
+      "${username}"
       t3code-server.module
       ssh-wsl
     ];
 
-    users.users.ai-agent-wsl = {
+    users.users."${username}" = {
       extraGroups = [
         "wheel"
       ];
     };
 
-    home-manager.users.ai-agent-wsl = {
+    home-manager.users."${username}" = {
       imports = with inputs.self.modules.homeManager; [
         claude-code
         cli-tools-advanced
         system-wsl
-        ai-agent-wsl
+        "${username}"
         git-cred-azure
       ];
 
