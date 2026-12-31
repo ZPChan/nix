@@ -12,28 +12,6 @@ let
 in
 {
   flake = {
-    factory."ssh-connect-${hostName}" = owner: user: {
-      module = {
-        sops.secrets = {
-          "ssh-keys/${user}" = {
-            inherit owner;
-            path = "/home/${owner}/.ssh/${user}";
-          };
-        };
-        home-manager.users."${owner}".programs.ssh = {
-          enable = true;
-          enableDefaultConfig = false;
-          settings = {
-            "${hostName}" = {
-              HostName = "192.168.10.81";
-              User = user;
-              IdentityFile = "~/.ssh/${user}";
-            };
-          };
-        };
-      };
-    };
-
     nixosConfigurations = inputs.self.lib.mkNixos "x86_64-linux" "${hostName}";
 
     modules.nixos."${hostName}" = lib.mkMerge [
@@ -45,7 +23,6 @@ in
         ];
 
         users.users.ai-agent-wsl = {
-          linger = true;
           openssh.authorizedKeys.keys = [
             "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIYqFpUMwk7JlIMmggnDvK2H6i6WeWP2j5XLuBEYVq3e"
           ];
@@ -58,5 +35,17 @@ in
         };
       }
     ];
+
+    factory."ssh-connect-${hostName}" =
+      owner: user:
+      (inputs.self.factory.ssh-connect {
+        inherit owner;
+        connectionName = hostName;
+        remoteHost = "192.168.10.81";
+        remoteUser = user;
+        remotePort = 2222;
+        useDefaultKey = false;
+      });
+
   };
 }

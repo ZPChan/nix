@@ -18,6 +18,7 @@ in
             neededForUsers = true;
           };
           users.users."${username}" = {
+            linger = true;
             hashedPasswordFile = config.sops.secrets."${username}/pw".path;
           };
         };

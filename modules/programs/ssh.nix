@@ -1,3 +1,4 @@
+{ lib, ... }:
 {
   flake = {
     modules.nixos = {
@@ -50,27 +51,34 @@
         remoteHost,
         remoteUser,
         remotePort ? 22,
+        useDefaultKey ? true,
       }:
       {
         module = {
-          sops.secrets = {
-            "ssh-keys/${remoteUser}" = {
-              inherit owner;
-              path = "/home/${owner}/.ssh/${remoteUser}";
+          home-manager.users."${owner}" = {
+            programs.ssh = {
+              enable = true;
+              enableDefaultConfig = false;
+              settings."${connectionName}" = lib.mkMerge [
+                {
+                  HostName = remoteHost;
+                  User = remoteUser;
+                  Port = remotePort;
+                }
+                (lib.mkIf (!useDefaultKey) {
+                  IdentifyFile = "~/.ssh/${remoteUser}";
+                })
+              ];
             };
           };
-          home-manager.users."${owner}".programs.ssh = {
-            enable = true;
-            enableDefaultConfig = false;
-            settings = {
-              "${connectionName}" = {
-                HostName = remoteHost;
-                User = remoteUser;
-                IdentityFile = "~/.ssh/${remoteUser}";
-                Port = remotePort;
+          sops.secrets = lib.mkMerge [
+            (lib.mkIf (!useDefaultKey) {
+              "ssh-keys/${remoteUser}" = {
+                inherit owner;
+                path = "/home/${owner}/.ssh/${remoteUser}";
               };
-            };
-          };
+            })
+          ];
         };
       };
   };

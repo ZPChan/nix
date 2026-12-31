@@ -2,10 +2,14 @@
   inputs,
   ...
 }:
+let
+  username = "ai-agent-wsl";
+  t3code-server = inputs.self.factory.t3code-server username;
+in
 {
   flake.factory.ww-agent-wsl = agentName: agentEmail: {
 
-    wsl.defaultUser = "ai-agent-wsl";
+    wsl.defaultUser = username;
 
     imports = with inputs.self.modules.nixos; [
       autoUpgrade
@@ -15,7 +19,7 @@
       azure-cli
       nix-ld
       ai-agent-wsl
-      ai-agent-wsl-default-shell-zsh
+      t3code-server.module
       ssh-wsl
     ];
 

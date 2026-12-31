@@ -64,6 +64,7 @@ in
               connectionName = hostName;
               remoteHost = microvm.ip4;
               remoteUser = "ai-agent";
+              useDefaultKey = false;
             }).module
           ];
           microvm = lib.mkMerge [
