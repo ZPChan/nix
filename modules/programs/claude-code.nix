@@ -1,7 +1,7 @@
-{ lib, ...}:
+{ lib, ... }:
 {
-  flake.modules.nixos.claude-code = 
-    { pkgs, ...}:
+  flake.modules.nixos.claude-code =
+    { pkgs, ... }:
     {
       environment.systemPackages = with pkgs; [
         bubblewrap
@@ -19,7 +19,6 @@
             ];
             allowWrite = [
               "~/.azure"
-              "/mnt/c/Users"
             ];
           };
           excludedCommands = [
@@ -38,7 +37,7 @@
     };
 
   flake.modules.homeManager.claude-code =
-    {pkgs, ...}:
+    { pkgs, ... }:
     let
       mattpocockSkills = pkgs.fetchFromGitHub {
         owner = "mattpocock";
@@ -54,11 +53,12 @@
         hash = "sha256-5m6JW3U6EMYUg4YVLh7nRRTWGY3shrFQ0wK0bediVFc=";
       };
 
-      skillsFrom = skillSet: subfolder:
-        lib.mapAttrs (name: _: "${skillSet}/${subfolder}/${name}")
-          (lib.filterAttrs (_: type: type == "directory")
-            (builtins.readDir "${skillSet}/${subfolder}"));
-    in 
+      skillsFrom =
+        skillSet: subfolder:
+        lib.mapAttrs (name: _: "${skillSet}/${subfolder}/${name}") (
+          lib.filterAttrs (_: type: type == "directory") (builtins.readDir "${skillSet}/${subfolder}")
+        );
+    in
     {
       programs.claude-code = {
         enable = true;
