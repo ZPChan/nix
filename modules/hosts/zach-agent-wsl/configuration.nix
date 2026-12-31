@@ -37,12 +37,12 @@ in
     ];
 
     factory."ssh-connect-${hostName}" =
-      owner: user:
+      owner:
       (inputs.self.factory.ssh-connect {
         inherit owner;
         connectionName = hostName;
         remoteHost = "192.168.10.81";
-        remoteUser = user;
+        remoteUser = "ai-agent-wsl";
         remotePort = 2222;
         useDefaultKey = false;
       });

@@ -36,6 +36,7 @@ in
           owner = "zach";
           autostart = true;
         }).module
+        (inputs.self.factory.ssh-connect-zach-agent-wsl "zach").module
       ];
 
       home-manager.users.zach = {

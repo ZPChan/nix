@@ -66,7 +66,7 @@
                   Port = remotePort;
                 }
                 (lib.mkIf (!useDefaultKey) {
-                  IdentifyFile = "~/.ssh/${remoteUser}";
+                  IdentityFile = "~/.ssh/${remoteUser}";
                 })
               ];
             };
